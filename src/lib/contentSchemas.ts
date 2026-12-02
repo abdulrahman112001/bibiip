@@ -10,6 +10,8 @@ export type HelpLink = { label: string; url: string };
 
 export type Field =
   | { kind: "bilingual"; label: string; multiline?: boolean }
+  /** نص منسّق (HTML) بمحرر زي محرر داشبورد التطبيق، عربي وإنجليزي */
+  | { kind: "richtext"; label: string; hint?: string }
   | { kind: "text"; label: string; helpLink?: HelpLink }
   | { kind: "link"; label: string }
   | { kind: "number"; label: string }
@@ -35,7 +37,35 @@ const B = (label: string): Field => ({ kind: "boolean", label });
 const IMG = (label: string): Field => ({ kind: "image", label });
 const VID = (label: string): Field => ({ kind: "video", label });
 
+const RT = (label: string, hint?: string): Field => ({ kind: "richtext", label, hint });
+/** اختيار "إخفاء من الفوتر": الافتراضي (فاضي/false) = ظاهرة، فالصفحات القديمة تفضل ظاهرة. الصفحة نفسها بتفضل شغالة بالرابط */
+const HIDE_IN_FOOTER = B("إخفاء الصفحة من الفوتر (الصفحة نفسها بتفضل شغالة بالرابط)");
+
+/**
+ * الشروط والخصوصية: نفس نظام داشبورد التطبيق: نص واحد بمحرر لكل لغة، ونسخة للعميل ونسخة للكابتن
+ * (الموقع: /terms و/privacy للعميل، و?app=driver للكابتن). لو النسخة فاضية الموقع بيعرض نص داشبورد
+ * التطبيق تلقائياً، ولو الداشبورد مش متاح بيعرض الأقسام القديمة المخزّنة (sections) كاحتياطي.
+ */
+const legalTextPageSchema: FieldMap = {
+  hideInFooter: HIDE_IN_FOOTER,
+  eyebrow: L("الشارة الصغيرة"),
+  title: L("العنوان الرئيسي", true),
+  description: L("الوصف", true),
+  customer: RT("نص تطبيق العميل (رابط الموقع العادي)", "لو سيبته فاضي، الموقع بيعرض نص داشبورد التطبيق للعميل تلقائياً."),
+  driver: RT("نص تطبيق الكابتن (الرابط ?app=driver)", "لو سيبته فاضي، الموقع بيعرض نص داشبورد التطبيق للكابتن تلقائياً."),
+};
+
+/** صفحة "عن بيب بيب": محتوى حر بمحرر النصوص، عربي وإنجليزي */
+const aboutBibiipSchema: FieldMap = {
+  hideInFooter: HIDE_IN_FOOTER,
+  eyebrow: L("الشارة الصغيرة"),
+  title: L("العنوان الرئيسي", true),
+  description: L("الوصف", true),
+  body: RT("محتوى الصفحة", "اكتب محتوى الصفحة هنا (عناوين، فقرات، قوايم، روابط). لو سيبته فاضي بتتعرض الأقسام الافتراضية."),
+};
+
 const legalPageSchema: FieldMap = {
+  hideInFooter: HIDE_IN_FOOTER,
   eyebrow: L("الشارة الصغيرة"),
   title: L("العنوان الرئيسي", true),
   description: L("الوصف", true),
@@ -61,6 +91,8 @@ export const contentSchemas: Record<string, FieldMap> = {
   brand: {
     name: L("اسم البراند"),
     tagline: L("الشعار الترويجي (Tagline)"),
+    logo: IMG("اللوجو (يظهر في الهيدر والفوتر)"),
+    adminLogo: IMG("لوجو لوحة التحكم (القايمة الجانبية في الأدمن). سيبه فاضي عشان يظهر الحرف ب الافتراضي"),
   },
 
   nav: {
@@ -294,8 +326,10 @@ export const contentSchemas: Record<string, FieldMap> = {
   },
 
   about: legalPageSchema,
-  terms: legalPageSchema,
-  privacy: legalPageSchema,
+  aboutBibiip: aboutBibiipSchema,
+  deleteAccount: aboutBibiipSchema,
+  terms: legalTextPageSchema,
+  privacy: legalTextPageSchema,
   replacementPolicy: legalPageSchema,
 
   seo: {
@@ -349,6 +383,8 @@ export const sectionLabels: Record<string, Bilingual> = {
   faq: { en: "FAQ", ar: "الأسئلة الشائعة" },
   footer: { en: "Footer", ar: "الفوتر" },
   about: { en: "About Us", ar: "من نحن" },
+  aboutBibiip: { en: "About Bibiip", ar: "عن بيب بيب" },
+  deleteAccount: { en: "Delete Account", ar: "حذف الحساب" },
   terms: { en: "Terms & Conditions", ar: "الشروط والأحكام" },
   privacy: { en: "Privacy Policy", ar: "سياسة الخصوصية" },
   replacementPolicy: { en: "Replacement Policy", ar: "سياسة الاستبدال" },

@@ -61,6 +61,8 @@ export async function PUT(req: Request, { params }: Params) {
   revalidatePath("/");
   const publicPagePath: Record<string, string> = {
     about: "/about",
+    aboutBibiip: "/about-bibiip",
+    deleteAccount: "/delete-account",
     terms: "/terms",
     privacy: "/privacy",
     replacementPolicy: "/replacement-policy",

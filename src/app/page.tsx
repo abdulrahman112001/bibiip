@@ -45,6 +45,7 @@ export default async function Home() {
           terms: content.terms,
           privacy: content.privacy,
           replacementPolicy: content.replacementPolicy,
+          deleteAccount: content.deleteAccount,
         }}
       />
     </>

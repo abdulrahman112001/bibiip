@@ -8,13 +8,13 @@ import type { LegalPageContent } from "@/lib/content";
 import ContactModal from "./ContactModal";
 import SocialIcon, { type SocialPlatform } from "./SocialIcon";
 
-type FooterPage = Pick<LegalPageContent, "eyebrow" | "sections">;
+type FooterPage = Pick<LegalPageContent, "eyebrow" | "sections" | "hideInFooter">;
 
 type Props = {
   brand: typeof import("@/lib/content").brand;
   data: typeof import("@/lib/content").footer;
   seo: typeof import("@/lib/content").seo;
-  pages: Record<"about" | "terms" | "privacy" | "replacementPolicy", FooterPage>;
+  pages: Record<"about" | "terms" | "privacy" | "replacementPolicy" | "deleteAccount", FooterPage>;
 };
 
 function resolveTwitterUrl(handle: string): string {
@@ -23,7 +23,7 @@ function resolveTwitterUrl(handle: string): string {
 }
 
 export default function Footer({ brand, data, seo, pages }: Props) {
-  const { t } = useLang();
+  const { t, img } = useLang();
   const pathname = usePathname();
   const [contactOpen, setContactOpen] = useState(false);
   const pageGroups = [
@@ -31,7 +31,16 @@ export default function Footer({ brand, data, seo, pages }: Props) {
     { key: "terms", page: pages.terms },
     { key: "privacy", page: pages.privacy },
     { key: "replacement-policy", page: pages.replacementPolicy },
+    { key: "delete-account", page: pages.deleteAccount },
   ] as const;
+  // صفحات ليها رابطين: للعميل وللكابتن (الشروط والخصوصية بنسختين، وحذف الحساب بقسمين في نفس الصفحة)
+  const roleLinks: Record<string, { customer: string; captain: string }> = {
+    terms: { customer: "/terms", captain: "/terms?app=driver" },
+    privacy: { customer: "/privacy", captain: "/privacy?app=driver" },
+    "delete-account": { customer: "/delete-account#section-1", captain: "/delete-account#section-2" },
+  };
+  // كل صفحة ليها اختيار "إخفاء من الفوتر" في الأدمن (الصفحة نفسها بتفضل شغالة بالرابط)
+  const visibleGroups = pageGroups.filter(({ page }) => !page.hideInFooter);
 
   const allSocialLinks: { label: string; platform: SocialPlatform; href: string }[] = [
     { label: "Email", platform: "email", href: seo.contactEmail ? `mailto:${seo.contactEmail}` : "" },
@@ -52,7 +61,7 @@ export default function Footer({ brand, data, seo, pages }: Props) {
         <div className="grid gap-12 md:grid-cols-5">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5">
-              <Image src="/brand/logo.png" alt={t(brand.name)} width={36} height={36} className="rounded-lg" />
+              <Image src={img(brand.logo) || "/brand/logo.png"} alt={t(brand.name)} width={36} height={36} className="rounded-lg" />
               <span className="text-lg font-extrabold text-white">{t(brand.name)}</span>
             </div>
             <p className="mt-4 max-w-xs text-sm text-white/70">{t(brand.tagline)}</p>
@@ -112,12 +121,34 @@ export default function Footer({ brand, data, seo, pages }: Props) {
             </div>
           ))}
 
+          {visibleGroups.length > 0 && (
           <div>
             <h3 className="text-sm font-bold text-white">
               {t({ en: "Page sections", ar: "أقسام الصفحات" })}
             </h3>
             <div className="mt-4 space-y-4">
-              {pageGroups.map(({ key, page }) => (
+              {visibleGroups.map(({ key, page }) =>
+                // الشروط والخصوصية: نص واحد بمحرر (مفيش أقسام)، فبدل قايمة الأقسام: رابط للعميل ورابط للكابتن
+                roleLinks[key] ? (
+                  <div key={key}>
+                    <div className="text-sm font-semibold text-white/80">{t(page.eyebrow)}</div>
+                    <ul className="mt-2 space-y-2 border-s-2 border-white/15 ps-3">
+                      <li>
+                        <a href={roleLinks[key].customer} className="text-xs text-white/60 transition-colors hover:text-brand-yellow">
+                          {t({ en: "For customers", ar: "للعميل" })}
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href={roleLinks[key].captain}
+                          className="text-xs text-white/60 transition-colors hover:text-brand-yellow"
+                        >
+                          {t({ en: "For captains", ar: "للكابتن" })}
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                ) : (
                 <details key={key} className="group">
                   <summary className="cursor-pointer text-sm font-semibold text-white/80 transition-colors hover:text-brand-yellow">
                     {t(page.eyebrow)}
@@ -143,9 +174,11 @@ export default function Footer({ brand, data, seo, pages }: Props) {
                     ))}
                   </ul>
                 </details>
-              ))}
+                )
+              )}
             </div>
           </div>
+          )}
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">

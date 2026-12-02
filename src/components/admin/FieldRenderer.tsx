@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import type { Field, ArrayItemSchema } from "@/lib/contentSchemas";
 import { linkDestinationGroups, allLinkOptions } from "@/lib/linkDestinations";
+import RichTextEditor from "./RichTextEditor";
 
 type Path = (string | number)[];
 
@@ -31,6 +32,7 @@ export function defaultValueForItem(schema: ArrayItemSchema): unknown {
 function defaultValueForField(field: Field): unknown {
   switch (field.kind) {
     case "bilingual":
+    case "richtext":
       return { en: "", ar: "" };
     case "text":
     case "link":
@@ -53,6 +55,26 @@ function defaultValueForField(field: Field): unknown {
 }
 
 export default function FieldRenderer({ field, value, path, onChange }: Props) {
+  if (field.kind === "richtext") {
+    const v = (value as { en?: string; ar?: string } | undefined) ?? { en: "", ar: "" };
+    return (
+      <div>
+        <label className="mb-1 block text-sm font-bold text-slate-700">{field.label}</label>
+        {field.hint && <p className="mb-3 text-xs text-slate-500">{field.hint}</p>}
+        <div className="space-y-4">
+          <div>
+            <span className="mb-1 block text-xs text-slate-400">عربي</span>
+            <RichTextEditor lang="ar" value={v.ar ?? ""} onChange={(html) => onChange([...path, "ar"], html)} />
+          </div>
+          <div>
+            <span className="mb-1 block text-xs text-slate-400">English</span>
+            <RichTextEditor lang="en" value={v.en ?? ""} onChange={(html) => onChange([...path, "en"], html)} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (field.kind === "bilingual") {
     const v = (value as { en?: string; ar?: string } | undefined) ?? { en: "", ar: "" };
     const Tag = field.multiline ? "textarea" : "input";

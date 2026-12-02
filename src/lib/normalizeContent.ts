@@ -19,6 +19,11 @@ function normalizeValue(field: Field, value: unknown): unknown {
       }
       return { en: "", ar: "" };
     }
+    // HTML منسّق: اللغة الفاضية تفضل فاضية (مش بتتنسخ من التانية) عشان الموقع يعرف يرجع لنص الداشبورد
+    case "richtext": {
+      const v = (value && typeof value === "object" ? value : {}) as { en?: string; ar?: string };
+      return { en: v.en ?? "", ar: v.ar ?? "" };
+    }
     case "text":
     case "link":
       return typeof value === "string" ? value : "";

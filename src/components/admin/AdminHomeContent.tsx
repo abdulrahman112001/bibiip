@@ -9,7 +9,7 @@ import type { SearchConsoleSummary } from "@/lib/googleSearchConsole";
 
 const pageTitle = { en: "Dashboard", ar: "لوحة التحكم" };
 const pageSubtitle = {
-  en: "Welcome back — an overview of your Beep Beep site content.",
+  en: "Welcome back — an overview of your Bibiip site content.",
   ar: "مرحبًا بك مرة أخرى — نظرة عامة على محتوى موقع بيب بيب.",
 };
 const statusAllLabel = { en: "All sections", ar: "كل السكاشن" };

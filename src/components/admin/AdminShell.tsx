@@ -7,10 +7,12 @@ import AdminHeaderClient from "@/components/admin/AdminHeaderClient";
 export default function AdminShell({
   email,
   onLogout,
+  adminLogo,
   children,
 }: {
   email?: string | null;
   onLogout: () => Promise<void>;
+  adminLogo?: { en: string; ar: string };
   children: React.ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -28,6 +30,7 @@ export default function AdminShell({
       )}
 
       <Sidebar
+        adminLogo={adminLogo}
         collapsed={collapsed}
         onToggle={() => setCollapsed((v) => !v)}
         mobileOpen={mobileOpen}

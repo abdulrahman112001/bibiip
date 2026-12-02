@@ -10,11 +10,14 @@ import type { L } from "./i18n";
 const img = (path: string): L => ({ en: path, ar: path });
 
 export const brand = {
-  name: { en: "Beep Beep", ar: "بيب بيب" } as L,
+  name: { en: "Bibiip", ar: "بيب بيب" } as L,
   tagline: {
     en: "Rides, freight, delivery & groceries — all in one app.",
     ar: "مشاوير، نقل، توصيل، وسوبر ماركت — كله بين ايديك.",
   } as L,
+  logo: img("/brand/logo.png"),
+  /** لوجو لوحة التحكم (القايمة الجانبية في الأدمن). فاضي = الحرف "ب" الافتراضي */
+  adminLogo: { en: "", ar: "" } as L,
 };
 
 export const nav = {
@@ -23,7 +26,7 @@ export const nav = {
     { href: "#how", label: { en: "How It Works", ar: "إزاي تطلب" } as L },
     { href: "#features", label: { en: "Features", ar: "المميزات" } as L },
     { href: "#calculator", label: { en: "Fare Calculator", ar: "احسب رحلتك" } as L },
-    { href: "#plans", label: { en: "Plans", ar: "الاشتراكات" } as L },
+    { href: "#plans", label: { en: "Plans", ar: "الباقات" } as L },
     { href: "#faq", label: { en: "FAQ", ar: "الأسئلة" } as L },
   ],
   cta: { en: "Download the App", ar: "حمّل التطبيق" } as L,
@@ -36,7 +39,7 @@ export const hero = {
     ar: "انقل، اطلب، اوصل... كله بين ايديك.",
   } as L,
   subtitle: {
-    en: "Beep Beep brings everything you need into one app: rides, freight, parcel delivery and grocery shopping — with clear prices and live tracking.",
+    en: "Bibiip brings everything you need into one app: rides, freight, parcel delivery and grocery shopping — with clear prices and live tracking.",
     ar: "بيب بيب يجمعلك كل حاجة محتاجها في يومك: مشاوير، نقل بضايع، توصيل طرود، وتسوق من السوبر ماركت — في تطبيق واحد بس، بأسعار واضحة وتتبع لحظي.",
   } as L,
   ctaPrimary: { en: "Download the App", ar: "حمّل التطبيق" } as L,
@@ -52,7 +55,7 @@ export const hero = {
 export const ourStory = {
   eyebrow: { en: "OUR STORY", ar: "قصتنا" } as L,
   manifesto: {
-    en: "We built Beep Beep for the streets you actually live on. Every ride, every parcel, every grocery run — carried by real people, tracked live, at a price you see before you say yes.",
+    en: "We built Bibiip for the streets you actually live on. Every ride, every parcel, every grocery run — carried by real people, tracked live, at a price you see before you say yes.",
     ar: "بنينا بيب بيب عشان الشارع اللي انت عايش فيه فعلاً. كل مشوار، وكل طرد، وكل طلبية سوبر ماركت — بيوصلها ناس حقيقية، وانت شايف كل حاجة أول بأول، وعارف السعر قبل ما توافق.",
   } as L,
   photos: [
@@ -165,7 +168,7 @@ export const howItWorks = {
 };
 
 export const features = {
-  eyebrow: { en: "WHY BEEP BEEP", ar: "ليه بيب بيب" } as L,
+  eyebrow: { en: "WHY BIBIIP", ar: "ليه بيب بيب" } as L,
   title: {
     en: "Built to make your day easier.",
     ar: "معمول عشان يسهّل يومك.",
@@ -233,7 +236,7 @@ export const calculator = {
 export const walkthrough = {
   eyebrow: { en: "INSIDE THE APP", ar: "جوا التطبيق" } as L,
   title: {
-    en: "A closer look at Beep Beep.",
+    en: "A closer look at Bibiip.",
     ar: "نظرة أقرب على بيب بيب.",
   } as L,
   tabs: [
@@ -332,7 +335,7 @@ export const testimonials = {
   items: [
     {
       quote: {
-        en: "I use Beep Beep every day for work — clear pricing, respectful drivers, and tracking gives me peace of mind.",
+        en: "I use Bibiip every day for work — clear pricing, respectful drivers, and tracking gives me peace of mind.",
         ar: "بستخدم بيب بيب يوميًا للشغل، السعر واضح والسواق محترم والتتبع بيريّحني.",
       } as L,
       name: { en: "Ahmed", ar: "أحمد" } as L,
@@ -364,7 +367,7 @@ export const download = {
     ar: "يومك كله على بُعد نقرة.",
   } as L,
   body: {
-    en: "Download Beep Beep and start ordering rides, freight, delivery and groceries in minutes.",
+    en: "Download Bibiip and start ordering rides, freight, delivery and groceries in minutes.",
     ar: "حمّل بيب بيب وابدأ تطلب مشاوير ونقل وتوصيل وسوبر ماركت في دقايق.",
   } as L,
   image: img("/brand/onboarding-1.png"),
@@ -383,7 +386,7 @@ export const faq = {
     {
       q: { en: "Which areas is the app available in?", ar: "التطبيق شغال في أنهي مناطق؟" } as L,
       a: {
-        en: "Beep Beep currently covers selected areas and we're expanding continuously.",
+        en: "Bibiip currently covers selected areas and we're expanding continuously.",
         ar: "بيب بيب بيغطي حاليًا مناطق مختارة، وبنوسّع التغطية أول بأول.",
       } as L,
     },
@@ -448,6 +451,34 @@ export type LegalPageContent = {
   title: L;
   description: L;
   sections: { title: L; body: L[] }[];
+  /** الشروط/الخصوصية فقط: نص HTML من أدمن الموقع، نسخة العميل ونسخة الكابتن (فاضي = نص داشبورد التطبيق) */
+  customer?: { ar?: string; en?: string };
+  driver?: { ar?: string; en?: string };
+  /** إخفاء الصفحة من الفوتر (عمود أقسام الصفحات). الصفحة نفسها بتفضل شغالة بالرابط. الافتراضي: ظاهرة */
+  hideInFooter?: boolean;
+  /** صفحة "عن بيب بيب" فقط: المحتوى الحر بمحرر النصوص (فاضي = الأقسام الافتراضية تحت) */
+  body?: { ar?: string; en?: string };
+};
+
+/** صفحة "عن بيب بيب" (رابط الفوتر): صفحة مستقلة عن "من نحن"، المحتوى بيتضاف من الأدمن */
+export const aboutBibiip: LegalPageContent = {
+  eyebrow: { en: "ABOUT BIBIIP", ar: "عن بيب بيب" },
+  title: { en: "Get to know Bibiip", ar: "تعرّف على بيب بيب" },
+  description: {
+    en: "Bibiip is one platform for rides, transport, delivery and shopping in Egypt.",
+    ar: "بيب بيب منصة واحدة للمشاوير والنقل والتوصيل والتسوق في مصر.",
+  },
+  sections: [
+    {
+      title: { en: "Company details", ar: "بيانات الشركة" },
+      body: [
+        {
+          en: "Bibiip Prime Transport Technologies L.L.C., commercial register no. 304032, Sadat City, Menoufia, Egypt.",
+          ar: "بيب بيب برايم ترانسبورت لتكنولوجيز ش.ذ.م.م، سجل تجاري رقم 304032، مدينة السادات، محافظة المنوفية، مصر.",
+        },
+      ],
+    },
+  ],
 };
 
 export const about: LegalPageContent = {
@@ -457,7 +488,7 @@ export const about: LegalPageContent = {
     ar: "نبني تجربة نقل وتوصيل أبسط، أسرع وأكثر راحة.",
   },
   description: {
-    en: "Beep Beep brings everyday services together in one place. Book a ride, move goods, send a parcel or shop for groceries through a clear and easy experience.",
+    en: "Bibiip brings everyday services together in one place. Book a ride, move goods, send a parcel or shop for groceries through a clear and easy experience.",
     ar: "في بيب بيب نعمل على تحويل الخدمات اليومية إلى تجربة مرنة وموثوقة، بحيث يمكنك طلب المشوار، النقل، التوصيل، أو التسوق من نقطة واحدة، بتجربة واضحة وسهلة من أول نقرة لآخرها.",
   },
   sections: [
@@ -469,7 +500,7 @@ export const about: LegalPageContent = {
           ar: "نؤمن بأن الخدمات اللوجستية اليومية يجب أن تكون في متناول الجميع، دون تعقيد أو انتظار طويل، ودون خسارة الوقت في التنقل بين تطبيقات كثيرة.",
         },
         {
-          en: "Beep Beep brings personal transport, freight, delivery and shopping together in one platform to make everyday life easier across Egypt.",
+          en: "Bibiip brings personal transport, freight, delivery and shopping together in one platform to make everyday life easier across Egypt.",
           ar: "لذلك بنيت بيب بيب لتجمع بين النقل الشخصي، النقل التجاري، التوصيل، والتسوق في منصة موحدة تجعل الحياة اليومية أسهل لكل مستخدم في مصر.",
         },
       ],
@@ -507,14 +538,94 @@ export const about: LegalPageContent = {
   ],
 };
 
+/** صفحة "حذف الحساب": رابط Google Play (Data safety). النص مبني على سلوك الحذف الفعلي في السيرفر (حذف ناعم) */
+export const deleteAccount: LegalPageContent = {
+  eyebrow: { en: "DELETE ACCOUNT", ar: "حذف الحساب" },
+  title: {
+    en: "How to delete your Bibiip account",
+    ar: "إزاي تحذف حسابك في بيب بيب",
+  },
+  description: {
+    en: "You can request the deletion of your Bibiip account and associated data at any time. This page explains the steps and what happens to your data.",
+    ar: "تقدر تطلب حذف حسابك في بيب بيب (Bibiip) وبياناته المرتبطة بيه في أي وقت. الصفحة دي بتشرح الخطوات وإيه اللي بيحصل في بياناتك.",
+  },
+  sections: [
+    {
+      title: { en: "1. Delete a customer account (Bibiip app)", ar: "1. حذف حساب العميل (تطبيق بيب بيب)" },
+      body: [
+        {
+          en: "Open the Bibiip app, go to Profile, tap \"Delete account\", then confirm with \"Delete my account\".",
+          ar: "افتح تطبيق بيب بيب، ادخل على الملف الشخصي، دوس \"حذف الحساب\"، وبعدين أكّد بـ \"احذف حسابي\".",
+        },
+        {
+          en: "An account cannot be deleted while a trip or order is in progress. Please finish or cancel it first.",
+          ar: "مينفعش تحذف الحساب وفيه رحلة أو طلب شغّال. خلّصه أو الغيه الأول.",
+        },
+      ],
+    },
+    {
+      title: { en: "2. Delete a captain account (Bibiip Driver app)", ar: "2. حذف حساب الكابتن (تطبيق بيب بيب كابتن)" },
+      body: [
+        {
+          en: "Open the Bibiip Driver app, go to Account, tap \"Delete account\", then confirm with \"Delete my account\".",
+          ar: "افتح تطبيق بيب بيب كابتن، ادخل على الحساب، دوس \"حذف الحساب\"، وبعدين أكّد بـ \"احذف حسابي\".",
+        },
+        {
+          en: "An account cannot be deleted while a trip or order is in progress. Please finish or cancel it first.",
+          ar: "مينفعش تحذف الحساب وفيه رحلة أو طلب شغّال. خلّصه أو الغيه الأول.",
+        },
+      ],
+    },
+    {
+      title: { en: "3. If you cannot open the app", ar: "3. لو مش قادر تفتح التطبيق" },
+      body: [
+        {
+          en: "Use the \"Contact us\" option at the bottom of our website (bibiip.online) and tell us the phone number registered on your account and that you want it deleted. We will verify your identity and handle your request.",
+          ar: "استخدم \"تواصل معنا\" في أسفل موقعنا (bibiip.online) واكتب رقم الموبايل المسجّل على حسابك وإنك عايز تحذفه. هنتأكد إنك صاحب الحساب وننفّذ طلبك.",
+        },
+      ],
+    },
+    {
+      title: { en: "4. What happens when you delete your account", ar: "4. إيه اللي بيحصل لما تحذف حسابك" },
+      body: [
+        {
+          en: "Your account is deactivated immediately. You are signed out of all devices, you can no longer log in, and push notifications to your device stop.",
+          ar: "حسابك بيتعطّل فوراً. بيتسجّل خروجك من كل الأجهزة، ومش هتقدر تدخل تاني، وإشعارات الموبايل بتقف.",
+        },
+        {
+          en: "Captains are also set offline and stop receiving ride requests.",
+          ar: "والكباتن بيتحوّلوا لغير متصل وبيوقفوا يستقبلوا طلبات.",
+        },
+      ],
+    },
+    {
+      title: { en: "5. Data we delete and data we keep", ar: "5. البيانات اللي بتتحذف واللي بتتحفظ" },
+      body: [
+        {
+          en: "Deleted or no longer used: your access to the account, your session and device tokens, and your verification codes. Your profile is no longer used to provide the service and is not shown to other users.",
+          ar: "اللي بيتحذف أو بيتوقف استخدامه: وصولك للحساب، وجلسات الدخول وتوكن الجهاز، وأكواد التحقق. وبياناتك الشخصية مبتتستخدمش بعد كده لتقديم الخدمة ومبتظهرش لمستخدمين تانيين.",
+        },
+        {
+          en: "Kept: trip, payment and wallet records are retained for accounting, fraud prevention and legal obligations, for as long as applicable law requires.",
+          ar: "اللي بيتحفظ: سجلات الرحلات والمدفوعات والمحفظة، لأغراض المحاسبة ومنع الاحتيال والالتزام بالقوانين، للمدة اللي القانون بيطلبها.",
+        },
+        {
+          en: "To request full erasure of your remaining personal data, contact us as described above and we will review your request in line with applicable law.",
+          ar: "ولو عايز تطلب مسح باقي بياناتك الشخصية بالكامل، تواصل معانا زي ما موضّح فوق وهنراجع طلبك حسب القانون.",
+        },
+      ],
+    },
+  ],
+};
+
 export const terms: LegalPageContent = {
   eyebrow: { en: "TERMS & CONDITIONS", ar: "الشروط والأحكام" },
   title: {
-    en: "Terms and conditions for using Beep Beep services",
+    en: "Terms and conditions for using Bibiip services",
     ar: "الشروط والأحكام لاستخدام خدمات بيب بيب",
   },
   description: {
-    en: "By using Beep Beep, you agree to these terms, which help support a safe and transparent experience for users, drivers, couriers and the service.",
+    en: "By using Bibiip, you agree to these terms, which help support a safe and transparent experience for users, drivers, couriers and the service.",
     ar: "باستخدامك خدمات بيب بيب، فإنك توافق على الالتزام بالشروط المذكورة هنا، بما يضمن تجربة آمنة وشفافة للمستخدمين والسائقين والمندوبين والخدمة ككل.",
   },
   sections: [
@@ -535,7 +646,7 @@ export const terms: LegalPageContent = {
       title: { en: "2. Our services", ar: "2. خدماتنا" },
       body: [
         {
-          en: "Beep Beep offers rides, freight, delivery and shopping services, subject to availability in your area and our operational capacity.",
+          en: "Bibiip offers rides, freight, delivery and shopping services, subject to availability in your area and our operational capacity.",
           ar: "تقدم بيب بيب خدمات النقل الشخصي، نقل البضائع، التوصيل، والتسوق من المتاجر، وفقاً للمنطقة المتاحة والقدرات التشغيلية في كل لحظة.",
         },
         {
@@ -574,7 +685,7 @@ export const terms: LegalPageContent = {
       title: { en: "5. Changes and suspension", ar: "5. التعديلات والإنهاء" },
       body: [
         {
-          en: "Beep Beep may update its services, terms, prices or operating policies as needed, and will provide notice when appropriate.",
+          en: "Bibiip may update its services, terms, prices or operating policies as needed, and will provide notice when appropriate.",
           ar: "تحتفظ بيب بيب بالحق في تعديل الخدمات أو الشروط أو الأسعار أو سياسات التشغيل حسب الحاجة، مع إشعار مناسب عند الإمكان.",
         },
         {
@@ -593,7 +704,7 @@ export const privacy: LegalPageContent = {
     ar: "سياسة الخصوصية وحماية بيانات المستخدمين",
   },
   description: {
-    en: "We respect your privacy and handle your information responsibly. This policy explains what we collect, why we use it and how we protect it when you use Beep Beep.",
+    en: "We respect your privacy and handle your information responsibly. This policy explains what we collect, why we use it and how we protect it when you use Bibiip.",
     ar: "نحترم خصوصيتك، ونتعامل مع بياناتك بمسؤولية وشفافية. هذه السياسة تشرح ما نقوم بجمعه، لماذا نستخدمه، وكيف نحمي المعلومات الخاصة بك عند استخدام خدمات بيب بيب.",
   },
   sections: [
@@ -680,7 +791,7 @@ export const replacementPolicy: LegalPageContent = {
       title: { en: "1. Scope of this policy", ar: "1. نطاق السياسة" },
       body: [
         {
-          en: "This policy applies to grocery, parcel delivery and freight orders placed through Beep Beep where the item received differs from what was ordered or arrived damaged.",
+          en: "This policy applies to grocery, parcel delivery and freight orders placed through Bibiip where the item received differs from what was ordered or arrived damaged.",
           ar: "السياسة دي بتطبّق على طلبات السوبر ماركت والتوصيل والنقل اللي بتتم من خلال بيب بيب، في حالة إن الصنف اللي وصلك مختلف عن اللي طلبته أو وصل تالف.",
         },
         {
@@ -742,18 +853,18 @@ export const replacementPolicy: LegalPageContent = {
 
 export const seo = {
   metaTitle: {
-    en: "Beep Beep | Rides, Freight, Delivery — all in your hand.",
+    en: "Bibiip | Rides, Freight, Delivery — all in your hand.",
     ar: "بيب بيب | مشاوير، نقل، توصيل... كله بين ايديك",
   } as L,
   metaDescription: {
-    en: "Beep Beep is Egypt's all-in-one delivery and transport app. Book rides, move freight, send parcels and shop groceries — with clear prices and live tracking.",
+    en: "Bibiip is Egypt's all-in-one delivery and transport app. Book rides, move freight, send parcels and shop groceries — with clear prices and live tracking.",
     ar: "بيب بيب - تطبيق التوصيل والنقل المصري. اطلب مشوارك، انقل شحنتك، وتابع طلبك لحظة بلحظة. مشاوير، نقل، توصيل، وسوبر ماركت في تطبيق واحد.",
   } as L,
   keywords: {
-    en: "ride hailing app Egypt, delivery app Egypt, freight transport app, parcel delivery, grocery delivery, Beep Beep app",
+    en: "ride hailing app Egypt, delivery app Egypt, freight transport app, parcel delivery, grocery delivery, Bibiip app",
     ar: "تطبيق مشاوير مصر, تطبيق توصيل مصر, تطبيق نقل بضائع, توصيل طرود, توصيل سوبر ماركت, تطبيق بيب بيب",
   } as L,
-  siteName: { en: "Beep Beep", ar: "بيب بيب" } as L,
+  siteName: { en: "Bibiip", ar: "بيب بيب" } as L,
   ogImage: img("/brand/logo.png"),
   canonicalUrl: "https://www.bibiip.online",
   twitterHandle: "",

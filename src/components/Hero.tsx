@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import {
   motion,
   useMotionValueEvent,
@@ -8,6 +8,8 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  type MotionValue,
+  type Variants,
 } from "framer-motion";
 import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
@@ -15,6 +17,25 @@ import AmbientDots from "./AmbientDots";
 import { useLang } from "@/lib/i18n";
 
 type Props = { data: typeof import("@/lib/content").hero };
+
+const titleContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+const titleWord: Variants = {
+  hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: [0.2, 0.8, 0.2, 1] } },
+};
+
+/** نقطة "مباشر" (دائرة صغيرة + نبضة حولها حواليها) - زي علامات الـ live في تطبيقات السوفتوير */
+function LiveDot() {
+  return (
+    <span className="relative flex size-1.5">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-yellow opacity-75" />
+      <span className="relative inline-flex size-1.5 rounded-full bg-brand-yellow" />
+    </span>
+  );
+}
 
 /**
  * الهيرو بقى "لحظة سينماتيك" واحدة متثبتة (pinned) بدل سكشنين منفصلين
@@ -51,6 +72,13 @@ export default function Hero({ data }: Props) {
   // الهيرو الكامل (Beat B): بيدخل بعد ما لقطة العنوان تخلص وبيستقر لحد آخر السكرول
   const fullHeroOpacity = useTransform(progress, [0.4, 0.62], [0, 1]);
   const fullHeroY = useTransform(progress, [0.4, 0.68], [48, 0]);
+
+  // عدد كلمات العنوان اللي اتكشفت لحد دلوقتي - مربوط بتقدّم السكرول نفسه
+  // (مش بـ whileInView) لأن HeroContent هنا جوه كونتينر متثبّت من أول
+  // لحظة تحميل الصفحة، فأي أنيميشن مربوط بـ "ظهور العنصر في الشاشة" هيخلص
+  // فورًا وهو لسه مخفي بالـ opacity، وبعدين هيبان كامل مرة واحدة من غير تدرّج
+  const titleWords = t(data.title).split(/\s+/).filter(Boolean);
+  const titleReveal = useTransform(progress, [0.42, 0.58], [0, titleWords.length + 0.6]);
 
   // تظليل الفيديو بيزيد تدريجيًا عشان النص يفضل واضح كل ما دخلنا في Beat B
   const overlayOpacity = useTransform(progress, [0, 0.4, 1], [0.1, 0.15, 0.55]);
@@ -144,7 +172,7 @@ export default function Hero({ data }: Props) {
           className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-brand-ink/80 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-yellow backdrop-blur">
-            <span className="size-1.5 rounded-full bg-brand-yellow" />
+            <LiveDot />
             {t(data.eyebrow)}
           </span>
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white md:text-7xl">
@@ -157,7 +185,7 @@ export default function Hero({ data }: Props) {
           style={{ opacity: fullHeroOpacity, y: fullHeroY }}
           className="relative mx-auto flex h-full max-w-7xl items-center px-6 pt-16"
         >
-          <HeroContent data={data} t={t} dark />
+          <HeroContent data={data} t={t} dark titleReveal={titleReveal} />
         </motion.div>
       </section>
     </div>
@@ -168,33 +196,69 @@ function HeroContent({
   data,
   t,
   dark,
+  titleReveal,
 }: {
   data: Props["data"];
   t: (v: { en: string; ar: string }) => string;
   dark?: boolean;
+  /** متوفرة بس في نسخة الهيرو السينماتيك (Beat B) - بتخلي كشف الكلمات مربوط بتقدّم السكرول بدل الظهور في الشاشة */
+  titleReveal?: MotionValue<number>;
 }) {
+  const words = t(data.title).split(/\s+/).filter(Boolean);
+  const titleClassName =
+    "mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight md:text-6xl " +
+    (dark ? "text-white" : "text-brand-ink");
+
   return (
     <div className="relative w-full max-w-2xl">
       <div>
         {!dark && (
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-ink px-4 py-1.5 text-xs font-bold tracking-wide text-brand-yellow">
-              <span className="size-1.5 rounded-full bg-brand-yellow" />
+              <LiveDot />
               {t(data.eyebrow)}
             </span>
           </Reveal>
         )}
 
-        <Reveal delay={0.1} variant="flip">
-          <h1
-            className={
-              "mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight md:text-6xl " +
-              (dark ? "text-white" : "text-brand-ink")
-            }
+        {titleReveal ? (
+          <motion.h1
+            style={{ "--reveal": titleReveal } as CSSProperties}
+            className={titleClassName}
           >
-            {t(data.title)}
-          </h1>
-        </Reveal>
+            {words.map((word, i) => (
+              <span
+                key={i}
+                className="inline-block"
+                style={
+                  {
+                    "--i": i,
+                    "--p": "clamp(0, calc((var(--reveal) - var(--i)) * 5), 1)",
+                    opacity: "var(--p)",
+                    transform: "translateY(calc((1 - var(--p)) * 14px))",
+                    filter: "blur(calc((1 - var(--p)) * 6px))",
+                  } as CSSProperties
+                }
+              >
+                {word}&nbsp;
+              </span>
+            ))}
+          </motion.h1>
+        ) : (
+          <motion.h1
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.6 }}
+            variants={titleContainer}
+            className={titleClassName}
+          >
+            {words.map((word, i) => (
+              <motion.span key={i} variants={titleWord} className="inline-block">
+                {word}&nbsp;
+              </motion.span>
+            ))}
+          </motion.h1>
+        )}
 
         <Reveal delay={0.2}>
           <p className={"mt-6 max-w-lg text-lg " + (dark ? "text-white/75" : "text-text-muted")}>

@@ -14,7 +14,7 @@ type Props = {
 };
 
 export default function Header({ brand, navData }: Props) {
-  const { t, lang, toggle } = useLang();
+  const { t, img, lang, toggle } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -69,7 +69,7 @@ export default function Header({ brand, navData }: Props) {
       >
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image
-            src="/brand/logo.png"
+            src={img(brand.logo) || "/brand/logo.png"}
             alt={t(brand.name)}
             width={40}
             height={40}

@@ -21,7 +21,7 @@ export default function Services({ data }: Props) {
               <Tilt3D className="h-full">
                 <div
                   id={`service-${s.key}`}
-                  className="group h-full overflow-hidden rounded-3xl border border-border bg-surface transition-all hover:shadow-xl glow-soft"
+                  className="shine-sweep group h-full overflow-hidden rounded-3xl border border-border bg-surface transition-all hover:shadow-xl glow-soft"
                 >
                   <div className="relative h-40 overflow-hidden">
                     <Image

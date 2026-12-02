@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { useLang } from "@/lib/i18n";
@@ -10,9 +11,10 @@ const overviewLabel = { en: "Overview", ar: "نظرة عامة" };
 const sectionsLabel = { en: "Sections", ar: "السكاشن" };
 const settingsLabel = { en: "Settings", ar: "الإعدادات" };
 const messagesLabel = { en: "Messages", ar: "الرسائل" };
-const brandLabel = { en: "Beep Beep", ar: "بيب بيب" };
+const brandLabel = { en: "Bibiip", ar: "بيب بيب" };
 
-const keys = Object.keys(sectionLabels);
+// "من نحن" مخفية من القائمة (الصفحة نفسها شغالة والمحتوى محفوظ)
+const keys = Object.keys(sectionLabels).filter((k) => k !== "about");
 
 /* أيقونة SVG بسيطة لكل سكشن (بنفس روح مشروع cars: أيقونة جوه دايرة) */
 function SectionIcon({ name }: { name: string }) {
@@ -161,19 +163,23 @@ function SectionIcon({ name }: { name: string }) {
 }
 
 export default function Sidebar({
+  adminLogo,
   collapsed,
   onToggle,
   mobileOpen,
   onMobileClose,
 }: {
+  /** لوجو لوحة التحكم من "هوية البراند". فاضي = الحرف ب */
+  adminLogo?: { en: string; ar: string };
   collapsed: boolean;
   onToggle: () => void;
   mobileOpen: boolean;
   onMobileClose: () => void;
 }) {
-  const { t } = useLang();
+  const { t, img } = useLang();
   const pathname = usePathname();
   const overviewActive = pathname === "/admin";
+  const logoSrc = adminLogo ? img(adminLogo) : "";
 
   return (
     <aside
@@ -187,9 +193,13 @@ export default function Sidebar({
     >
       {/* البراند فوق */}
       <div className="flex items-center gap-3 px-4 py-5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-brand-ink font-extrabold">
-          ب
-        </span>
+        {logoSrc ? (
+          <Image src={logoSrc} alt={t(brandLabel)} width={36} height={36} className="h-9 w-9 shrink-0 rounded-xl object-contain" />
+        ) : (
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-brand-ink font-extrabold">
+            ب
+          </span>
+        )}
         {!collapsed && (
           <span className="truncate text-base font-extrabold text-brand-yellow">
             {t(brandLabel)}

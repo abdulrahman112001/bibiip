@@ -35,6 +35,8 @@ export const linkDestinationGroups: LinkGroup[] = [
     options: [
       { value: "/", label: "الصفحة الرئيسية" },
       { value: "/about", label: "من نحن" },
+      { value: "/about-bibiip", label: "عن بيب بيب" },
+      { value: "/delete-account", label: "حذف الحساب" },
       { value: "/terms", label: "الشروط والأحكام" },
       { value: "/privacy", label: "سياسة الخصوصية" },
       { value: "/replacement-policy", label: "سياسة الاستبدال" },
